@@ -1,0 +1,60 @@
+services:
+
+  postgres:
+    image: postgres:17
+    container_name: postgres
+
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: Abhishek@123
+      POSTGRES_DB: facelock
+
+    ports:
+      - "5432:5432"
+
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+  backend:
+    build: ./backend
+
+    ports:
+      - "8000:8000"
+
+    depends_on:
+      - postgres
+      - face_service
+
+    environment:
+      DATABASE_URL: postgresql://postgres:Abhishek%40123@postgres:5432/facelock
+
+  face_service:
+    build: ./face_service
+
+    ports:
+      - "8001:8001"
+
+  frontend:
+    build: ./frontend
+
+    ports:
+      - "5173:5173"
+
+    depends_on:
+      - backend
+
+  nginx:
+    image: nginx:latest
+
+    ports:
+      - "80:80"
+
+    volumes:
+      - ./nginx/nginx.conf:/etc/nginx/nginx.conf
+
+    depends_on:
+      - frontend
+      - backend
+
+volumes:
+  postgres_data:

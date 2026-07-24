@@ -1,0 +1,27 @@
+import Webcam from "react-webcam";
+import { useRef } from "react";
+
+function Camera({ setImage }) {
+  const webcamRef = useRef(null);
+
+  const capture = () => {
+    const imageSrc = webcamRef.current.getScreenshot();
+
+    setImage(imageSrc);
+  };
+
+  return (
+    <div>
+      <Webcam
+        audio={false}
+        ref={webcamRef}
+        screenshotFormat="image/jpeg"
+        width={400}
+      />
+
+      <button onClick={capture}>Capture Face</button>
+    </div>
+  );
+}
+
+export default Camera;
