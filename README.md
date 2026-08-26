@@ -17,7 +17,7 @@ The application allows users to:
 
 ### Frontend
 
-* React
+* React+Vite
 * React Router DOM
 * Axios
 * Tailwind CSS
@@ -393,3 +393,4 @@ npm run dev
 ## License
 
 This project is developed for educational and learning purposes.
+Improve my practice and efficiency.
